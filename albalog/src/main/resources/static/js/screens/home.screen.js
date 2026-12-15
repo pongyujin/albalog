@@ -44,7 +44,7 @@ function makeJobCard(job) {
       <div class="badge pay">${escapeHtml(job.pay)}</div>
       <div class="badge">${escapeHtml(job.time)}</div>
       <div class="badge">${escapeHtml(job.region)}</div>
-      <div class="badge star">⭐ ${avgStars(job.id).toFixed(1)}</div>
+      ${avgStars(job.id) == null ? "" : `<div class="badge star">⭐ ${avgStars(job.id).toFixed(1)}</div>`}
     </div>
   `;
   el.addEventListener("click", () => {

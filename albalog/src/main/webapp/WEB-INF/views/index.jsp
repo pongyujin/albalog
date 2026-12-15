@@ -15,7 +15,7 @@
 			<div class="logo-mark">믿</div>
 			<div class="logo-text-wrap">
 				<div class="logo-main">믿GO알바</div>
-				<div class="logo-sub">후기로 믿고 찾는 동네 알바</div>
+				<div class="logo-sub">후기로 믿고 찾는 알바</div>
 			</div>
 			<div class="header-right">
 				<div class="header-pill">단계별 후기 · 실시간 채팅</div>

@@ -60,7 +60,7 @@ export function makeEmpty(text) {
  * ======================= */
 export function avgStars(jobId) {
   const rs = reviews.filter((r) => r.jobId === jobId);
-  if (rs.length === 0) return 4.3;
+  if (rs.length === 0) return null; // 후기가 없으면 별점을 지어내지 않음
   return rs.reduce((a, b) => a + b.stars, 0) / rs.length;
 }
 

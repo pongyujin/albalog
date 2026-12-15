@@ -128,7 +128,8 @@ export async function renderDetailScreen() {
   list.innerHTML = "";
 
   const rs = (Array.isArray(reviews) ? reviews : []).filter((r) => String(r.jobId) === String(job.id));
-  info.textContent = `평점 ⭐ ${avgStars(job.id).toFixed(1)} · 후기 ${rs.length}개`;
+  const avg = avgStars(job.id);
+  info.textContent = avg == null ? "아직 후기가 없어요" : `평점 ⭐ ${avg.toFixed(1)} · 후기 ${rs.length}개`;
 
   if (rs.length === 0) {
     list.appendChild(makeEmpty("아직 후기가 없어요. 첫 후기를 남겨 보세요."));
