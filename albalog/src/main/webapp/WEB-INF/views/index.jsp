@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<title>믿고 쓰는 알바앱</title>
+<title>믿GO알바</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- ✅ JSP에서는 contextPath를 붙여서 정적 리소스를 로딩하는 게 안전해요 -->
 <link rel="stylesheet" href="/css/style.css">
@@ -12,13 +12,13 @@
 	<div class="app">
 		<!-- 헤더 -->
 		<header>
-			<div class="logo-mark">알</div>
+			<div class="logo-mark">믿</div>
 			<div class="logo-text-wrap">
-				<div class="logo-main">알바로그</div>
-				<div class="logo-sub">검증된 공고만 한 곳에</div>
+				<div class="logo-main">믿GO알바</div>
+				<div class="logo-sub">후기로 믿고 찾는 동네 알바</div>
 			</div>
 			<div class="header-right">
-				<div class="header-pill">실시간 검수 · 안심지원</div>
+				<div class="header-pill">단계별 후기 · 실시간 채팅</div>
 				<button class="header-btn" id="btn-header-login">로그인</button>
 			</div>
 		</header>
@@ -38,7 +38,7 @@
 
 				<div class="search-box">
 					<span>🔍</span> <input type="text" id="search-input"
-						placeholder="지역, 가게, 키워드 검색 (데모)" />
+						placeholder="지역, 가게, 키워드 검색" />
 				</div>
 
 				<div class="chips" id="category-chips">
@@ -544,7 +544,7 @@
 			<!-- 9. 메시지 -->
 			<section id="screen-messages" class="screen">
 				<div class="screen-title">메시지</div>
-				<div class="screen-sub">지원한 공고에 대한 사장님 답장이 도착합니다. (데모)</div>
+				<div class="screen-sub">지원한 공고에 대한 사장님 답장이 도착합니다.</div>
 
 				<div id="message-list"></div>
 
@@ -574,7 +574,7 @@
 			<!-- 11. 알바 후기 리스트 -->
 			<section id="screen-reviews" class="screen">
 				<div class="screen-title">알바 후기</div>
-				<div class="screen-sub">실제 알바생들이 남긴 후기입니다. (데모)</div>
+				<div class="screen-sub">사장님이 알바생에게 남긴 단계별 후기입니다.</div>
 				<div id="review-list"></div>
 			</section>
 
@@ -743,7 +743,7 @@
 		<!-- 12. 채팅 (NEW) -->
 		<section id="screen-chat" class="screen">
 			<div class="screen-title" id="chat-title">채팅</div>
-			<div class="screen-sub" id="chat-sub">채용된 지원자와만 대화할 수 있어요.</div>
+			<div class="screen-sub" id="chat-sub">채용된 지원자와 사장님만 대화할 수 있어요.</div>
 
 			<!-- ✅ 메시지 리스트 -->
 			<div id="chat-list" class="chat-list"></div>

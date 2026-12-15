@@ -131,7 +131,7 @@ export async function renderDetailScreen() {
   info.textContent = `평점 ⭐ ${avgStars(job.id).toFixed(1)} · 후기 ${rs.length}개`;
 
   if (rs.length === 0) {
-    list.appendChild(makeEmpty("아직 후기가 없어요. 첫 후기를 남겨보세요! (데모)"));
+    list.appendChild(makeEmpty("아직 후기가 없어요. 첫 후기를 남겨 보세요."));
   } else {
     rs.forEach((r) => list.appendChild(makeReviewCard(r)));
   }

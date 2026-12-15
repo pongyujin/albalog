@@ -153,6 +153,7 @@ function buildMyJobCard(j) {
           <button
             class="btn message btn-myjob-message"
             data-application-id="${escapeHtml(applicationId)}"
+            data-chat-title="${escapeHtml((j?.storeName ? j.storeName + " " : "") + "사장님과의 대화")}"
           >메시지</button>
         </div>
       `
@@ -241,7 +242,8 @@ export async function renderMyJobsScreen() {
 	  // ✅ 채팅 화면 이동
 	  openChatScreen({
 	    applicationId: Number(appId),
-	    backTo: "myjobs"
+	    backTo: "myjobs",
+	    title: btn.dataset.chatTitle
 	  });
 	});
 

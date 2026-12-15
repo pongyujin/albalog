@@ -26,9 +26,7 @@ function syncRegionUI() {
     ? state.region.replace("광주 ", "")
     : state.region;
 
-  current.textContent = state.region.includes("전체")
-    ? state.region
-    : state.region.split(" ")[0] + " 전체";
+  current.textContent = state.region;
 }
 
 function makeJobCard(job) {
@@ -156,7 +154,7 @@ export async function renderHomeScreen(extraFilters = {}) {
   if (urgentList) {
     const urgentFiltered = applyFilters(state.jobs.filter((j) => j.urgent), extraFilters);
     if (urgentFiltered.length === 0) {
-      urgentList.appendChild(makeEmpty("해당 조건의 급구 공고가 없어요. 지역/카테고리를 바꿔보자!"));
+      urgentList.appendChild(makeEmpty("해당 조건의 급구 공고가 없어요. 지역이나 카테고리를 바꿔 보세요."));
     } else {
       urgentFiltered.slice(0, 4).forEach((job) => urgentList.appendChild(makeJobCard(job)));
     }

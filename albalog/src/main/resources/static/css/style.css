@@ -111,6 +111,13 @@ header{
 /* Main layout */
 main{padding: 12px 14px 16px}
 
+/* 화면 제목 공통 스타일 */
+.screen-title{font-size:20px; font-weight:800; margin:6px 0 4px; letter-spacing:-0.3px}
+.screen-sub{font-size:13px; color:#6b7280; margin-bottom:14px}
+
+/* main 밖에 있는 화면(후기 작성, 채팅)에도 같은 여백 */
+#screen-review-write, #screen-chat{padding-left:14px; padding-right:14px; padding-top:12px}
+
 /* Screens */
 .screen{display:none; animation: fadeIn .18s ease-out}
 .screen.active{display:block}

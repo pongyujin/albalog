@@ -181,7 +181,7 @@ function buildApplicantCard(a) {
 
   // ✅ card dataset.id에는 "applicationId"를 넣어야 click handler에서 appId로 바로 씀
   return `
-    <div class="msg-card ${statusClass}" data-id="${applicationId ?? a.id}">
+    <div class="msg-card ${statusClass}" data-id="${applicationId ?? a.id}" data-chat-title="${escapeAttr((a.applicantName || "지원자") + "님과의 대화")}">
       <div class="applicant-card-inner">
         <div class="applicant-info">
           <div class="msg-title">${a.applicantName || "이름 없음"} (${a.applicantAge || "-"}세)</div>
@@ -403,7 +403,8 @@ $("#applicants-list")?.addEventListener("click", async (e) => {
 
 	  openChatScreen({
 	    applicationId: Number(appId),
-	    backTo: "applicants"
+	    backTo: "applicants",
+	    title: e.target.closest(".msg-card")?.dataset.chatTitle
 	  });
 	  return;
 	}
@@ -521,4 +522,10 @@ export async function openApplicantsScreen(jobId) {
       confirmButtonText: "확인"
     });
   }
+}
+
+function escapeAttr(v) {
+  return String(v ?? "")
+    .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }

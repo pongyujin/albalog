@@ -38,9 +38,10 @@ export function initChatScreen({ goto }) {
 // ======================================================
 // ✅ 외부에서 채팅 열기 (myjobs, applicants 등)
 // ======================================================
-export async function openChatScreen({ applicationId, backTo }) {
+export async function openChatScreen({ applicationId, backTo, title }) {
     __chatContext = {
         applicationId,
+        title: title || "",
         backTo: backTo || "messages",
         roomId: null
     };
@@ -71,7 +72,7 @@ export async function renderChatScreen() {
 
   const applicationId = __chatContext.applicationId;
 
-  $("#chat-title").textContent = `채팅 (지원서 #${applicationId})`;
+  $("#chat-title").textContent = __chatContext.title || "채팅";
   $("#chat-sub").textContent = "채팅방 불러오는 중...";
   $("#chat-list").innerHTML = "";
 
@@ -80,7 +81,7 @@ export async function renderChatScreen() {
     const room = await fetchRoomByApplication(applicationId);
     __chatContext.roomId = room.roomId;
 
-    $("#chat-sub").textContent = `채팅방 #${room.roomId}`;
+    $("#chat-sub").textContent = "채용 후 대화 · 상대가 메시지를 읽으면 '읽음'으로 표시돼요.";
 
     // 2) 히스토리 조회
     const messages = await fetchMessages(room.roomId);
@@ -282,7 +283,7 @@ function renderMessage(m) {
     const div = document.createElement("div");
     div.className = "chat-bubble";
     div.dataset.messageId = String(m.id); // ✅ 읽음 계산용
-    div.textContent = `[${m.senderId}] ${m.content}`;
+    div.textContent = m.content;
 
     const read = document.createElement("div");
     read.className = "chat-read";
